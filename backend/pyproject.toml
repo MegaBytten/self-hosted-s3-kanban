@@ -1,0 +1,27 @@
+[project]
+name = "kanban_fastapi"
+dependencies = [
+    "pyyaml",
+    "fastapi==0.75.1",
+    "uvicorn==0.17.6",
+    "boto3==1.36.16",
+    "python-multipart==0.0.21",
+    "python-dotenv==1.2.1",
+]
+dynamic = ["version"]
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+lint = ["ruff"]
+typecheck = ["mypy", "boto3-stubs"]
+test = ["pytest", "pytest-cov", "pytest-mock", "pytest-asyncio","httpx", "requests"]
+dev = ["kanban_fastapi[lint,typecheck,test]"]
+
+[tool.ruff]
+lint.select = ["E", "F", "B"]
+line-length = 120
+
+[tool.mypy]
+exclude = "build/"
+ignore_missing_imports = true
+

@@ -1,0 +1,35 @@
+# Frontend Configuration File
+# This file contains all configurable values for the frontend application.
+# Values are loaded at runtime and used throughout the application.
+
+# API Configuration
+# The base URL for the backend API server
+# In development, this is typically http://localhost:8000
+# In production, this should point to your production API server
+api:
+  # Base URL for all API requests (without trailing slash)
+  base_url: http://localhost:8000
+  
+  # API endpoint paths (relative to base_url)
+  endpoints:
+    # Endpoint for user authentication (POST)
+    login: /login
+    # Endpoint for board management operations (GET, POST, PUT, DELETE)
+    boards: /tasks/boards
+    # Endpoint for task operations (GET, POST, PUT, DELETE)
+    tasks: /tasks
+    # Test endpoint (currently unused, kept for future use)
+    test_task: /tasks/test
+
+# Cookie Configuration
+# Names of cookies used for authentication and user identification
+# These cookie names are used when storing and retrieving authentication tokens
+cookies:
+  # Cookie name for storing the authentication token
+  # This token is used to authenticate API requests
+  token_name: token
+  
+  # Cookie name for storing the username
+  # This is used to identify the current user
+  username_name: username
+

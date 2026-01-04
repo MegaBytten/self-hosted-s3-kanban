@@ -1,0 +1,111 @@
+# Backend Configuration File
+# This file contains all configurable values for the backend FastAPI server.
+# Values are loaded at application startup and used throughout the server.
+
+# AWS S3 Configuration
+# Configuration for AWS S3 bucket and folder structure
+s3:
+  # Name of the S3 bucket where all data is stored
+  # This bucket must exist and the application must have read/write permissions
+  bucket_name: bucket_name
+  
+  # Folder path within the bucket where authentication files are stored
+  # Authentication files include: username.slt (salt), username.psw (password), username.tkn (token)
+  authn_folder: secrets
+  
+  # Folder path within the bucket where task data is stored
+  # Tasks are organized as: tasks_folder/board_name/column_name/task_files
+  tasks_folder: tasks
+
+# CORS (Cross-Origin Resource Sharing) Configuration
+# Controls which origins, methods, and headers are allowed for API requests
+# IMPORTANT: In production, restrict allow_origins to specific domains for security
+cors:
+  # List of allowed origins (domains that can make requests to this API)
+  # Use ["*"] to allow all origins (development only - NOT recommended for production)
+  # In production, use: ["https://yourdomain.com", "https://www.yourdomain.com"]
+  allow_origins:
+    - "*"
+  
+  # Whether to allow credentials (cookies, authorization headers) in requests
+  # Set to true if you need to send authentication cookies
+  allow_credentials: true
+  
+  # List of allowed HTTP methods
+  # Use ["*"] to allow all methods, or specify: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+  allow_methods:
+    - "*"
+  
+  # List of allowed HTTP headers
+  # Use ["*"] to allow all headers, or specify specific headers
+  allow_headers:
+    - "*"
+
+# File Extension Configuration
+# File extensions used for different types of files stored in S3
+files:
+  # Extension for salt files (used in password hashing)
+  # Format: {username}.slt
+  salt_extension: .slt
+  
+  # Extension for password hash files
+  # Format: {username}.psw
+  password_extension: .psw
+  
+  # Extension for authentication token files
+  # Format: {username}.tkn
+  token_extension: .tkn
+  
+  # Extension for task data files (JSON format)
+  # Format: {task_title}_{timestamp}.json
+  task_extension: .json
+  
+  # Extension for board initialization marker files
+  # Format: {board_name}/.init
+  init_extension: .init
+
+# Security Configuration
+# Settings related to authentication, encryption, and security
+security:
+  # Length of authentication tokens generated for users
+  # Longer tokens are more secure but use more storage
+  # Recommended: 25-50 characters
+  token_length: 25
+  
+  # Password hashing algorithm to use
+  # Options: md5 (insecure, legacy), sha256 (better but not recommended), bcrypt (recommended), argon2 (most secure)
+  # NOTE: Currently using MD5 for backward compatibility, but should be migrated to bcrypt or argon2
+  # When changing this, existing password hashes will need to be re-hashed
+  password_hash_algorithm: md5
+  
+  # Character set used for generating random tokens
+  # Uses ASCII letters (a-z, A-Z) and digits (0-9)
+  token_characters: "ascii_letters_digits"
+
+# Performance Configuration
+# Settings that affect application performance and resource usage
+performance:
+  # Maximum number of worker threads for parallel task loading
+  # Higher values = faster parallel processing but more memory usage
+  # Recommended: 5-20 depending on server capacity
+  thread_pool_max_workers: 10
+
+# Date and Time Format Configuration
+# Format strings used for date/time formatting in filenames and timestamps
+date_format:
+  # Format string for timestamps in task filenames
+  # Format: Python strftime format string
+  # Example: '%Y%m%d%H%M%S' produces: 20240115143025 (YYYYMMDDHHMMSS)
+  task_timestamp_format: '%Y%m%d%H%M%S'
+  
+  # Format string for ISO timestamp strings (used in task IDs)
+  # Uses ISO 8601 format by default
+  iso_timestamp_format: 'iso'
+
+# Configuration File Meta-Settings
+# Settings about the configuration file itself
+config:
+  # Path to this configuration file (relative to backend directory)
+  # Can be overridden via CONFIG_PATH environment variable
+  config_file_path: config.yaml
+
